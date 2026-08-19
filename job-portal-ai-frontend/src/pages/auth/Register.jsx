@@ -432,6 +432,16 @@ export default function Register() {
         {/* Google Sign Up */}
         <GoogleButton>Sign up with Google</GoogleButton>
 
+        {/* Explicit Sign In Button */}
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => navigate("/login")}
+          className="w-full h-11 border-slate-200 text-slate-700 hover:bg-slate-50 shadow-sm transition-all duration-200"
+        >
+          Already have an account? Sign in
+        </Button>
+
         {/* Additional Info */}
         <p className="text-xs text-center text-slate-500 pt-2">
           By creating an account, you agree to our{" "}

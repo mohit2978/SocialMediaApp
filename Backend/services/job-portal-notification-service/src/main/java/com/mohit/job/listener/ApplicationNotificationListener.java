@@ -1,5 +1,6 @@
 package com.mohit.job.listener;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mohit.job.dto.event.ApplicationNoteAddedEvent;
 import com.mohit.job.dto.event.ApplicationStatusChangedEvent;
 import com.mohit.job.service.EmailNotificationService;
@@ -14,24 +15,27 @@ import org.springframework.stereotype.Component;
 public class ApplicationNotificationListener {
 
     private final EmailNotificationService emailNotificationService;
+    private final ObjectMapper objectMapper;
 
     @KafkaListener(topics = "application.status.changed", groupId = "notification-service-group", containerFactory = "kafkaListenerContainerFactory")
-    public void onStatusChanged(ApplicationStatusChangedEvent event) {
-        log.info("Received status-changed event for application {}", event.getApplicationId());
+    public void onStatusChanged(String payload) {
         try {
+            ApplicationStatusChangedEvent event = objectMapper.readValue(payload, ApplicationStatusChangedEvent.class);
+            log.info("Received status-changed event for application {}", event.getApplicationId());
             emailNotificationService.sendStatusChangeEmail(event);
         } catch (Exception e) {
-            log.error("Failed to send status-change email for application {}", event.getApplicationId(), e);
+            log.error("Failed to process status-change event. Payload: {}", payload, e);
         }
     }
 
     @KafkaListener(topics = "application.note.added", groupId = "notification-service-group", containerFactory = "kafkaListenerContainerFactory")
-    public void onNoteAdded(ApplicationNoteAddedEvent event) {
-        log.info("Received note-added event for application {}", event.getApplicationId());
+    public void onNoteAdded(String payload) {
         try {
+            ApplicationNoteAddedEvent event = objectMapper.readValue(payload, ApplicationNoteAddedEvent.class);
+            log.info("Received note-added event for application {}", event.getApplicationId());
             emailNotificationService.sendNoteAddedEmail(event);
         } catch (Exception e) {
-            log.error("Failed to send note-added email for application {}", event.getApplicationId(), e);
+            log.error("Failed to process note-added event. Payload: {}", payload, e);
         }
     }
 }

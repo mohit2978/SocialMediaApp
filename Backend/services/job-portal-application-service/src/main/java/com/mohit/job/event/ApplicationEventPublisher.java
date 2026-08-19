@@ -39,13 +39,13 @@ public class ApplicationEventPublisher {
             ApplicationStatusChangedEvent event = ApplicationStatusChangedEvent.builder()
                     .applicationId(app.getId())
                     .candidateId(app.getCandidateId())
-                    .candidateEmail(candidate.getEmail())
-                    .candidateName(candidate.getFullName())
+                    .candidateEmail(candidate != null ? candidate.getEmail() : null)
+                    .candidateName(candidate != null ? candidate.getFullName() : "Candidate")
                     .oldStatus(oldStatus)
                     .newStatus(app.getStatus())
                     .note(note)
-                    .jobTitle(job.getTitle())
-                    .companyName(company.getName())
+                    .jobTitle(job != null ? job.getTitle() : "Position")
+                    .companyName(company != null ? company.getName() : "Company")
                     .changedAt(LocalDateTime.now())
                     .build();
 
@@ -66,10 +66,10 @@ public class ApplicationEventPublisher {
             ApplicationNoteAddedEvent event = ApplicationNoteAddedEvent.builder()
                     .applicationId(app.getId())
                     .candidateId(app.getCandidateId())
-                    .candidateEmail(candidate.getEmail())
-                    .candidateName(candidate.getFullName())
-                    .jobTitle(job.getTitle())
-                    .companyName(company.getName())
+                    .candidateEmail(candidate != null ? candidate.getEmail() : null)
+                    .candidateName(candidate != null ? candidate.getFullName() : "Candidate")
+                    .jobTitle(job != null ? job.getTitle() : "Position")
+                    .companyName(company != null ? company.getName() : "Company")
                     .addedAt(LocalDateTime.now())
                     .build();
 

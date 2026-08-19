@@ -4,23 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="56e34c55-38aa-45b9-b79c-29689d2da54d" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/SocialMediaBackend/.gitattributes" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/SocialMediaBackend/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/SocialMediaBackend/.mvn/wrapper/maven-wrapper.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/SocialMediaBackend/mvnw" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/SocialMediaBackend/mvnw.cmd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/SocialMediaBackend/pom.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/SocialMediaBackend/src/main/java/com/mohit/socialmediabackend/Controller/HomeController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/SocialMediaBackend/src/main/java/com/mohit/socialmediabackend/Controller/UserController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/SocialMediaBackend/src/main/java/com/mohit/socialmediabackend/Exception/UserException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/SocialMediaBackend/src/main/java/com/mohit/socialmediabackend/Model/User.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/SocialMediaBackend/src/main/java/com/mohit/socialmediabackend/Service/Impl/UserServiceImpl.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/SocialMediaBackend/src/main/java/com/mohit/socialmediabackend/Service/UserService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/SocialMediaBackend/src/main/java/com/mohit/socialmediabackend/SocialMediaBackendApplication.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/SocialMediaBackend/src/main/resources/application.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/SocialMediaBackend/src/test/java/com/mohit/socialmediabackend/SocialMediaBackendApplicationTests.java" beforeDir="false" />
+    <list default="true" id="56e34c55-38aa-45b9-b79c-29689d2da54d" name="Changes" comment="updated key">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/services/job-portal-application-service/src/main/java/com/mohit/job/JobPortalApplicationServiceApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/services/job-portal-application-service/src/main/java/com/mohit/job/JobPortalApplicationServiceApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/services/job-portal-application-service/src/main/java/com/mohit/job/config/KafkaProducerConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/services/job-portal-application-service/src/main/java/com/mohit/job/config/KafkaProducerConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/services/job-portal-application-service/src/main/java/com/mohit/job/event/ApplicationEventPublisher.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/services/job-portal-application-service/src/main/java/com/mohit/job/event/ApplicationEventPublisher.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/services/job-portal-notification-service/src/main/java/com/mohit/job/JobPortalNotificationServiceApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/services/job-portal-notification-service/src/main/java/com/mohit/job/JobPortalNotificationServiceApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/services/job-portal-notification-service/src/main/java/com/mohit/job/config/KafkaConsumerConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/services/job-portal-notification-service/src/main/java/com/mohit/job/config/KafkaConsumerConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/services/job-portal-notification-service/src/main/java/com/mohit/job/listener/ApplicationNotificationListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/services/job-portal-notification-service/src/main/java/com/mohit/job/listener/ApplicationNotificationListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/services/job-portal-notification-service/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/services/job-portal-notification-service/src/main/resources/application.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/job-portal-ai-frontend/src/App.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/job-portal-ai-frontend/src/App.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/job-portal-ai-frontend/src/pages/auth/Register.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/job-portal-ai-frontend/src/pages/auth/Register.jsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -30,57 +24,58 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "mohit2978"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;mohit2978&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/mohit2978/Job-portal-Application.git",
-    "accountId": "45b52042-5b69-4279-8207-40b5c5e18d62"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/mohit2978/Job-portal-Application.git&quot;,
+    &quot;accountId&quot;: &quot;45b52042-5b69-4279-8207-40b5c5e18d62&quot;
   }
-}]]></component>
+}</component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 0
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0
+}</component>
   <component name="ProjectId" id="3EanojtfB0i66EX9ymwOdxna7gs" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
-    "ignore.virus.scanning.warn.message": "true",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/mohit/Desktop/programs/Job-portal-Application",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "to.speed.mode.migration.done": "true",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/mohit/Desktop/programs/Job-portal-Application&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;vcs.Git&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.30387.90" />
-        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-IU-253.30387.90" />
+        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.33813.55" />
+        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-IU-253.33813.55" />
       </set>
     </attachedChunks>
   </component>
@@ -92,6 +87,13 @@
       <option name="presentableId" value="Default" />
       <updated>1780425724481</updated>
       <workItem from="1780425725641" duration="715000" />
+      <workItem from="1785262849404" duration="3000" />
+      <workItem from="1785862874469" duration="605000" />
+      <workItem from="1786809281108" duration="1431000" />
+      <workItem from="1786812376646" duration="590000" />
+      <workItem from="1787074368894" duration="1387000" />
+      <workItem from="1787076148295" duration="14000" />
+      <workItem from="1787156696435" duration="304000" />
     </task>
     <servers />
   </component>

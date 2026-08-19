@@ -1,0 +1,1316 @@
+{
+  "info": {
+    "name": "Job Portal - Microservices API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Complete API collection for the AI-powered Job Portal microservices backend. All requests route through the API Gateway at {{base_url}}. Set the `token` variable after login."
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:5000", "type": "string" },
+    { "key": "token",    "value": "",                      "type": "string" },
+    { "key": "userId",   "value": "1",                     "type": "string" },
+    { "key": "companyId","value": "1",                     "type": "string" },
+    { "key": "jobId",    "value": "1",                     "type": "string" },
+    { "key": "resumeId", "value": "1",                     "type": "string" },
+    { "key": "applicationId", "value": "1",               "type": "string" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auto-save token after login or signup",
+          "if ((pm.request.url.toString().includes('/auth/login') || pm.request.url.toString().includes('/auth/signup')) && pm.response.code === 200) {",
+          "    const json = pm.response.json();",
+          "    if (json.jwt) {",
+          "        pm.collectionVariables.set('token', json.jwt);",
+          "        console.log('Token saved:', json.jwt.substring(0, 30) + '...');",
+          "    }",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Auth (User Service)",
+      "item": [
+        {
+          "name": "Signup",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "url": "{{base_url}}/auth/signup",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\",\n  \"phone\": \"+1234567890\",\n  \"role\": \"ROLE_JOB_SEEKER\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "url": "{{base_url}}/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Users (User Service)",
+      "item": [
+        {
+          "name": "Get My Profile",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/users/profile"
+          }
+        },
+        {
+          "name": "Update My Profile",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/users/profile",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"John Doe Updated\",\n  \"phone\": \"+1987654321\",\n  \"profilePicture\": \"https://example.com/avatar.jpg\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get User By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/users/{{userId}}"
+          }
+        },
+        {
+          "name": "Get All Users (Admin)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/users"
+          }
+        },
+        {
+          "name": "Suspend User (Admin)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/users/{{userId}}/suspend"
+          }
+        },
+        {
+          "name": "Activate User (Admin)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/users/{{userId}}/activate"
+          }
+        },
+        {
+          "name": "Change User Role (Admin)",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{base_url}}/api/users/{{userId}}/role?role=ROLE_EMPLOYER",
+              "host": ["{{base_url}}"],
+              "path": ["api", "users", "{{userId}}", "role"],
+              "query": [{ "key": "role", "value": "ROLE_EMPLOYER" }]
+            }
+          }
+        },
+        {
+          "name": "Delete User (Admin)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/users/{{userId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Companies (Company Service)",
+      "item": [
+        {
+          "name": "Create Company",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/companies",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Tech Corp Inc.\",\n  \"tagline\": \"Building the future\",\n  \"description\": \"We are a leading technology company...\",\n  \"logoUrl\": \"https://example.com/logo.png\",\n  \"coverImageUrl\": \"https://example.com/cover.png\",\n  \"website\": \"https://techcorp.com\",\n  \"email\": \"contact@techcorp.com\",\n  \"phone\": \"+1234567890\",\n  \"foundedYear\": 2015,\n  \"companySize\": \"MEDIUM\",\n  \"companyType\": \"PRIVATE\",\n  \"industryType\": \"TECHNOLOGY\",\n  \"registrationNumber\": \"REG123456\",\n  \"socialLinks\": [\n    { \"platform\": \"LINKEDIN\", \"url\": \"https://linkedin.com/company/techcorp\" },\n    { \"platform\": \"TWITTER\", \"url\": \"https://twitter.com/techcorp\" }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Company By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/companies/{{companyId}}"
+          }
+        },
+        {
+          "name": "Get Company Summary By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/companies/summary/{{companyId}}"
+          }
+        },
+        {
+          "name": "Get My Company",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/companies/my"
+          }
+        },
+        {
+          "name": "Get All Companies (Filtered)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/companies?companyType=PRIVATE&industryType=TECHNOLOGY&status=ACTIVE",
+              "host": ["{{base_url}}"],
+              "path": ["api", "companies"],
+              "query": [
+                { "key": "companyType",  "value": "PRIVATE",     "disabled": true },
+                { "key": "industryType", "value": "TECHNOLOGY",  "disabled": true },
+                { "key": "status",       "value": "ACTIVE",      "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Company",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/companies/{{companyId}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Tech Corp Inc.\",\n  \"tagline\": \"Updated tagline\",\n  \"description\": \"Updated description\",\n  \"companySize\": \"LARGE\",\n  \"companyType\": \"PRIVATE\",\n  \"industryType\": \"TECHNOLOGY\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Verify Company (Admin)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/companies/{{companyId}}/verify"
+          }
+        },
+        {
+          "name": "Deactivate Company (Admin)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/companies/{{companyId}}/deactivate"
+          }
+        },
+        {
+          "name": "Delete Company",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/companies/{{companyId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Jobs (Job Service)",
+      "item": [
+        {
+          "name": "Jobs",
+          "item": [
+            {
+              "name": "Create Job",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/jobs",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Senior React Developer\",\n  \"description\": \"We are looking for an experienced React developer...\",\n  \"requirements\": \"5+ years of React experience\",\n  \"responsibilities\": \"Build and maintain React applications\",\n  \"benefits\": \"Health insurance, 401k, remote work\",\n  \"categoryId\": 1,\n  \"skillIds\": [1, 2, 3],\n  \"tagIds\": [1, 2],\n  \"address\": \"123 Tech Street\",\n  \"city\": \"San Francisco\",\n  \"state\": \"CA\",\n  \"country\": \"USA\",\n  \"zipCode\": \"94105\",\n  \"minSalary\": 120000,\n  \"maxSalary\": 180000,\n  \"currency\": \"USD\",\n  \"salaryPeriod\": \"YEARLY\",\n  \"salaryNegotiable\": true,\n  \"salaryDisclosed\": true,\n  \"jobType\": \"FULL_TIME\",\n  \"workMode\": \"HYBRID\",\n  \"experienceLevel\": \"SENIOR\",\n  \"openings\": 2,\n  \"applicationDeadline\": \"2025-12-31\",\n  \"expiresAt\": \"2025-12-31\"\n}"
+                }
+              }
+            },
+            {
+              "name": "Get Job By ID",
+              "request": {
+                "method": "GET",
+                "url": "{{base_url}}/api/jobs/{{jobId}}"
+              }
+            },
+            {
+              "name": "Get Job Summary By ID",
+              "request": {
+                "method": "GET",
+                "url": "{{base_url}}/api/jobs/{{jobId}}/summary"
+              }
+            },
+            {
+              "name": "Search Jobs (Filtered)",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/jobs?keyword=react&city=San Francisco&jobType=FULL_TIME&workMode=HYBRID&experienceLevel=SENIOR",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "jobs"],
+                  "query": [
+                    { "key": "keyword",         "value": "react",           "disabled": true },
+                    { "key": "categoryId",       "value": "1",              "disabled": true },
+                    { "key": "location",         "value": "San Francisco",  "disabled": true },
+                    { "key": "jobType",          "value": "FULL_TIME",      "disabled": true },
+                    { "key": "workMode",         "value": "HYBRID",         "disabled": true },
+                    { "key": "experienceLevel",  "value": "SENIOR",         "disabled": true },
+                    { "key": "minSalary",        "value": "100000",         "disabled": true },
+                    { "key": "maxSalary",        "value": "200000",         "disabled": true },
+                    { "key": "status",           "value": "OPEN",           "disabled": true }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Get Jobs By Company",
+              "request": {
+                "method": "GET",
+                "url": "{{base_url}}/api/jobs/company/{{companyId}}"
+              }
+            },
+            {
+              "name": "Get My Jobs (Employer)",
+              "request": {
+                "method": "GET",
+                "url": "{{base_url}}/api/jobs/my"
+              }
+            },
+            {
+              "name": "Get All Jobs (Admin)",
+              "request": {
+                "method": "GET",
+                "url": "{{base_url}}/api/jobs/admin"
+              }
+            },
+            {
+              "name": "Get Jobs By Category",
+              "request": {
+                "method": "GET",
+                "url": "{{base_url}}/api/jobs/category/{{categoryId}}"
+              }
+            },
+            {
+              "name": "Update Job",
+              "request": {
+                "method": "PUT",
+                "url": "{{base_url}}/api/jobs/{{jobId}}",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Senior React Developer (Updated)\",\n  \"description\": \"Updated description\",\n  \"categoryId\": 1,\n  \"jobType\": \"FULL_TIME\",\n  \"workMode\": \"REMOTE\",\n  \"experienceLevel\": \"SENIOR\",\n  \"openings\": 3\n}"
+                }
+              }
+            },
+            {
+              "name": "Publish Job",
+              "request": {
+                "method": "PATCH",
+                "url": "{{base_url}}/api/jobs/{{jobId}}/publish"
+              }
+            },
+            {
+              "name": "Close Job",
+              "request": {
+                "method": "PATCH",
+                "url": "{{base_url}}/api/jobs/{{jobId}}/close"
+              }
+            },
+            {
+              "name": "Delete Job",
+              "request": {
+                "method": "DELETE",
+                "url": "{{base_url}}/api/jobs/{{jobId}}"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Job Categories",
+          "item": [
+            {
+              "name": "Create Category",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/job-categories",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Software Engineering\",\n  \"description\": \"All software engineering roles\",\n  \"iconUrl\": \"https://example.com/icon.svg\",\n  \"parentId\": null\n}"
+                }
+              }
+            },
+            {
+              "name": "Get All Categories",
+              "request": { "method": "GET", "url": "{{base_url}}/api/job-categories" }
+            },
+            {
+              "name": "Get Root Categories",
+              "request": { "method": "GET", "url": "{{base_url}}/api/job-categories/root" }
+            },
+            {
+              "name": "Get Category By ID",
+              "request": { "method": "GET", "url": "{{base_url}}/api/job-categories/{{categoryId}}" }
+            },
+            {
+              "name": "Get Category By Slug",
+              "request": { "method": "GET", "url": "{{base_url}}/api/job-categories/slug/software-engineering" }
+            },
+            {
+              "name": "Update Category",
+              "request": {
+                "method": "PUT",
+                "url": "{{base_url}}/api/job-categories/{{categoryId}}",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Software Engineering Updated\",\n  \"description\": \"Updated description\"\n}"
+                }
+              }
+            },
+            {
+              "name": "Delete Category",
+              "request": { "method": "DELETE", "url": "{{base_url}}/api/job-categories/{{categoryId}}" }
+            }
+          ]
+        },
+        {
+          "name": "Job Skills",
+          "item": [
+            {
+              "name": "Create Skill",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/job-skills",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"name\": \"React\",\n  \"category\": \"FRONTEND\"\n}" }
+              }
+            },
+            {
+              "name": "Get All Skills",
+              "request": { "method": "GET", "url": "{{base_url}}/api/job-skills" }
+            },
+            {
+              "name": "Get Skills By Category",
+              "request": { "method": "GET", "url": "{{base_url}}/api/job-skills/category/FRONTEND" }
+            },
+            {
+              "name": "Search Skills",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/job-skills/search?keyword=react",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "job-skills", "search"],
+                  "query": [{ "key": "keyword", "value": "react" }]
+                }
+              }
+            },
+            {
+              "name": "Get Skill By ID",
+              "request": { "method": "GET", "url": "{{base_url}}/api/job-skills/1" }
+            },
+            {
+              "name": "Update Skill",
+              "request": {
+                "method": "PUT",
+                "url": "{{base_url}}/api/job-skills/1",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"name\": \"React.js\",\n  \"category\": \"FRONTEND\"\n}" }
+              }
+            },
+            {
+              "name": "Delete Skill",
+              "request": { "method": "DELETE", "url": "{{base_url}}/api/job-skills/1" }
+            }
+          ]
+        },
+        {
+          "name": "Job Tags",
+          "item": [
+            {
+              "name": "Create Tag",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/job-tags",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"name\": \"remote-friendly\"\n}" }
+              }
+            },
+            {
+              "name": "Get All Tags",
+              "request": { "method": "GET", "url": "{{base_url}}/api/job-tags" }
+            },
+            {
+              "name": "Search Tags",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/job-tags/search?keyword=remote",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "job-tags", "search"],
+                  "query": [{ "key": "keyword", "value": "remote" }]
+                }
+              }
+            },
+            {
+              "name": "Get Tag By ID",
+              "request": { "method": "GET", "url": "{{base_url}}/api/job-tags/1" }
+            },
+            {
+              "name": "Update Tag",
+              "request": {
+                "method": "PUT",
+                "url": "{{base_url}}/api/job-tags/1",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"name\": \"fully-remote\"\n}" }
+              }
+            },
+            {
+              "name": "Delete Tag",
+              "request": { "method": "DELETE", "url": "{{base_url}}/api/job-tags/1" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Applications (Application Service)",
+      "item": [
+        {
+          "name": "Apply for Job",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/applications",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jobId\": 1,\n  \"resumeId\": 1,\n  \"coverLetter\": \"I am excited to apply for this position...\",\n  \"expectedSalary\": 150000,\n  \"availableFrom\": \"2025-09-01\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Application By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/applications/{{applicationId}}"
+          }
+        },
+        {
+          "name": "Get My Applications (Candidate)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/applications/my"
+          }
+        },
+        {
+          "name": "Get Applications For Job",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/applications/job/{{jobId}}"
+          }
+        },
+        {
+          "name": "Get Applications For Company (Employer)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/applications/company?jobId=1&status=APPLIED&isRead=false&isStarred=false",
+              "host": ["{{base_url}}"],
+              "path": ["api", "applications", "company"],
+              "query": [
+                { "key": "jobId",            "value": "1",       "disabled": true },
+                { "key": "status",           "value": "APPLIED", "disabled": true },
+                { "key": "isRead",           "value": "false",   "disabled": true },
+                { "key": "isStarred",        "value": "false",   "disabled": true },
+                { "key": "aiShortlistStatus","value": "PENDING", "disabled": true },
+                { "key": "minAiScore",       "value": "70",      "disabled": true },
+                { "key": "sortBy",           "value": "newest",  "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Application Status (Employer)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/applications/{{applicationId}}/status",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"SHORTLISTED\",\n  \"note\": \"Strong candidate, moving to interview stage\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Withdraw Application (Candidate)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/applications/{{applicationId}}/withdraw",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Accepted another offer\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Mark Application as Read",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/applications/{{applicationId}}/read"
+          }
+        },
+        {
+          "name": "Toggle Star Application",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/applications/{{applicationId}}/star"
+          }
+        },
+        {
+          "name": "Delete Application (Candidate)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/applications/{{applicationId}}"
+          }
+        },
+        {
+          "name": "Application Notes",
+          "item": [
+            {
+              "name": "Add Note",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/applications/{{applicationId}}/notes",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"content\": \"Candidate has strong React skills, good cultural fit.\"\n}" }
+              }
+            },
+            {
+              "name": "Get Notes for Application",
+              "request": {
+                "method": "GET",
+                "url": "{{base_url}}/api/applications/{{applicationId}}/notes"
+              }
+            },
+            {
+              "name": "Delete Note",
+              "request": {
+                "method": "DELETE",
+                "url": "{{base_url}}/api/applications/{{applicationId}}/notes/1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Resumes (Resume Service)",
+      "item": [
+        {
+          "name": "Resumes",
+          "item": [
+            {
+              "name": "Create Resume",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/resumes",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"My Software Engineer Resume\",\n  \"template\": \"PROFESSIONAL\",\n  \"visibility\": \"PRIVATE\",\n  \"isDefault\": true\n}"
+                }
+              }
+            },
+            {
+              "name": "Get All My Resumes",
+              "request": { "method": "GET", "url": "{{base_url}}/api/resumes" }
+            },
+            {
+              "name": "Get Resume By ID",
+              "request": { "method": "GET", "url": "{{base_url}}/api/resumes/{{resumeId}}" }
+            },
+            {
+              "name": "Update Resume",
+              "request": {
+                "method": "PUT",
+                "url": "{{base_url}}/api/resumes/{{resumeId}}",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"title\": \"Senior Dev Resume\",\n  \"template\": \"MODERN\",\n  \"visibility\": \"PUBLIC\"\n}" }
+              }
+            },
+            {
+              "name": "Update Personal Info",
+              "request": {
+                "method": "PUT",
+                "url": "{{base_url}}/api/resumes/{{resumeId}}/personal-info",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"headline\": \"Senior Software Engineer | React & Spring Boot\",\n  \"email\": \"john@example.com\",\n  \"phone\": \"+1234567890\",\n  \"city\": \"San Francisco\",\n  \"country\": \"USA\",\n  \"profileImage\": \"https://example.com/avatar.jpg\",\n  \"linkedinUrl\": \"https://linkedin.com/in/johndoe\",\n  \"githubUrl\": \"https://github.com/johndoe\",\n  \"portfolioUrl\": \"https://johndoe.dev\"\n}"
+                }
+              }
+            },
+            {
+              "name": "Set Resume as Default",
+              "request": { "method": "PATCH", "url": "{{base_url}}/api/resumes/{{resumeId}}/set-default" }
+            },
+            {
+              "name": "Delete Resume",
+              "request": { "method": "DELETE", "url": "{{base_url}}/api/resumes/{{resumeId}}" }
+            }
+          ]
+        },
+        {
+          "name": "Work Experience",
+          "item": [
+            {
+              "name": "Add Work Experience",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/resumes/{{resumeId}}/work-experiences",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"companyName\": \"Google LLC\",\n  \"jobTitle\": \"Senior Software Engineer\",\n  \"employmentType\": \"FULL_TIME\",\n  \"location\": \"Mountain View, CA\",\n  \"startDate\": \"2021-06-01\",\n  \"endDate\": null,\n  \"isCurrentJob\": true,\n  \"description\": \"Led development of core search ranking algorithms\",\n  \"technologies\": [\"Java\", \"Python\", \"Kubernetes\"],\n  \"displayOrder\": 1\n}"
+                }
+              }
+            },
+            {
+              "name": "Get Work Experiences",
+              "request": { "method": "GET", "url": "{{base_url}}/api/resumes/{{resumeId}}/work-experiences" }
+            },
+            {
+              "name": "Update Work Experience",
+              "request": {
+                "method": "PUT",
+                "url": "{{base_url}}/api/resumes/{{resumeId}}/work-experiences/1",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"companyName\": \"Google LLC\",\n  \"jobTitle\": \"Staff Software Engineer\",\n  \"employmentType\": \"FULL_TIME\",\n  \"startDate\": \"2021-06-01\",\n  \"isCurrentJob\": true\n}" }
+              }
+            },
+            {
+              "name": "Delete Work Experience",
+              "request": { "method": "DELETE", "url": "{{base_url}}/api/resumes/{{resumeId}}/work-experiences/1" }
+            }
+          ]
+        },
+        {
+          "name": "Education",
+          "item": [
+            {
+              "name": "Add Education",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/resumes/{{resumeId}}/educations",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"institutionName\": \"MIT\",\n  \"degree\": \"Bachelor of Science\",\n  \"fieldOfStudy\": \"Computer Science\",\n  \"grade\": \"3.9 GPA\",\n  \"startDate\": \"2017-09-01\",\n  \"endDate\": \"2021-05-31\",\n  \"isCurrentlyStudying\": false,\n  \"description\": \"Specialized in AI and distributed systems\",\n  \"displayOrder\": 1\n}" }
+              }
+            },
+            {
+              "name": "Get Educations",
+              "request": { "method": "GET", "url": "{{base_url}}/api/resumes/{{resumeId}}/educations" }
+            },
+            {
+              "name": "Update Education",
+              "request": {
+                "method": "PUT",
+                "url": "{{base_url}}/api/resumes/{{resumeId}}/educations/1",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"institutionName\": \"MIT\",\n  \"degree\": \"Master of Science\",\n  \"fieldOfStudy\": \"Computer Science\",\n  \"startDate\": \"2021-09-01\",\n  \"isCurrentlyStudying\": true\n}" }
+              }
+            },
+            {
+              "name": "Delete Education",
+              "request": { "method": "DELETE", "url": "{{base_url}}/api/resumes/{{resumeId}}/educations/1" }
+            }
+          ]
+        },
+        {
+          "name": "Skills",
+          "item": [
+            {
+              "name": "Add Skill",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/resumes/{{resumeId}}/skills",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"skillName\": \"React\",\n  \"proficiencyLevel\": \"EXPERT\",\n  \"yearsOfExperience\": 5,\n  \"displayOrder\": 1\n}" }
+              }
+            },
+            {
+              "name": "Get Skills",
+              "request": { "method": "GET", "url": "{{base_url}}/api/resumes/{{resumeId}}/skills" }
+            },
+            {
+              "name": "Update Skill",
+              "request": {
+                "method": "PUT",
+                "url": "{{base_url}}/api/resumes/{{resumeId}}/skills/1",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"skillName\": \"React\",\n  \"proficiencyLevel\": \"EXPERT\",\n  \"yearsOfExperience\": 6\n}" }
+              }
+            },
+            {
+              "name": "Delete Skill",
+              "request": { "method": "DELETE", "url": "{{base_url}}/api/resumes/{{resumeId}}/skills/1" }
+            }
+          ]
+        },
+        {
+          "name": "Projects",
+          "item": [
+            {
+              "name": "Add Project",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/resumes/{{resumeId}}/projects",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"title\": \"AI Job Portal\",\n  \"description\": \"Microservices-based job portal with Gemini AI integration\",\n  \"technologies\": [\"Spring Boot\", \"React\", \"Kafka\", \"Docker\"],\n  \"projectUrl\": \"https://jobportal.com\",\n  \"sourceCodeUrl\": \"https://github.com/mohit/job-portal\",\n  \"startDate\": \"2024-01-01\",\n  \"isOngoing\": true,\n  \"displayOrder\": 1\n}" }
+              }
+            },
+            {
+              "name": "Get Projects",
+              "request": { "method": "GET", "url": "{{base_url}}/api/resumes/{{resumeId}}/projects" }
+            },
+            {
+              "name": "Update Project",
+              "request": {
+                "method": "PUT",
+                "url": "{{base_url}}/api/resumes/{{resumeId}}/projects/1",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"title\": \"AI Job Portal (Updated)\",\n  \"description\": \"Updated description\",\n  \"technologies\": [\"Spring Boot\", \"React\", \"Kafka\"]\n}" }
+              }
+            },
+            {
+              "name": "Delete Project",
+              "request": { "method": "DELETE", "url": "{{base_url}}/api/resumes/{{resumeId}}/projects/1" }
+            }
+          ]
+        },
+        {
+          "name": "Certifications",
+          "item": [
+            {
+              "name": "Add Certification",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/resumes/{{resumeId}}/certifications",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"name\": \"AWS Solutions Architect\",\n  \"issuingOrganization\": \"Amazon Web Services\",\n  \"issueDate\": \"2024-03-15\",\n  \"expiryDate\": \"2027-03-15\",\n  \"credentialId\": \"AWS-SAA-C03-123456\",\n  \"credentialUrl\": \"https://aws.amazon.com/verify/123\",\n  \"displayOrder\": 1\n}" }
+              }
+            },
+            {
+              "name": "Get Certifications",
+              "request": { "method": "GET", "url": "{{base_url}}/api/resumes/{{resumeId}}/certifications" }
+            },
+            {
+              "name": "Update Certification",
+              "request": {
+                "method": "PUT",
+                "url": "{{base_url}}/api/resumes/{{resumeId}}/certifications/1",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"name\": \"AWS Solutions Architect Professional\",\n  \"issuingOrganization\": \"Amazon Web Services\",\n  \"issueDate\": \"2024-03-15\"\n}" }
+              }
+            },
+            {
+              "name": "Delete Certification",
+              "request": { "method": "DELETE", "url": "{{base_url}}/api/resumes/{{resumeId}}/certifications/1" }
+            }
+          ]
+        },
+        {
+          "name": "Awards",
+          "item": [
+            {
+              "name": "Add Award",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/resumes/{{resumeId}}/awards",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"title\": \"Best Employee of the Year\",\n  \"issuedBy\": \"Google LLC\",\n  \"awardDate\": \"2023-12-01\",\n  \"description\": \"Recognized for outstanding contributions\",\n  \"displayOrder\": 1\n}" }
+              }
+            },
+            {
+              "name": "Get Awards",
+              "request": { "method": "GET", "url": "{{base_url}}/api/resumes/{{resumeId}}/awards" }
+            },
+            {
+              "name": "Update Award",
+              "request": {
+                "method": "PUT",
+                "url": "{{base_url}}/api/resumes/{{resumeId}}/awards/1",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"title\": \"Employee of the Quarter\",\n  \"issuedBy\": \"Google LLC\",\n  \"awardDate\": \"2024-03-01\"\n}" }
+              }
+            },
+            {
+              "name": "Delete Award",
+              "request": { "method": "DELETE", "url": "{{base_url}}/api/resumes/{{resumeId}}/awards/1" }
+            }
+          ]
+        },
+        {
+          "name": "Languages",
+          "item": [
+            {
+              "name": "Add Language",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/resumes/{{resumeId}}/languages",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"languageName\": \"English\",\n  \"proficiency\": \"NATIVE\",\n  \"displayOrder\": 1\n}" }
+              }
+            },
+            {
+              "name": "Get Languages",
+              "request": { "method": "GET", "url": "{{base_url}}/api/resumes/{{resumeId}}/languages" }
+            },
+            {
+              "name": "Update Language",
+              "request": {
+                "method": "PUT",
+                "url": "{{base_url}}/api/resumes/{{resumeId}}/languages/1",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"languageName\": \"Spanish\",\n  \"proficiency\": \"PROFESSIONAL\"\n}" }
+              }
+            },
+            {
+              "name": "Delete Language",
+              "request": { "method": "DELETE", "url": "{{base_url}}/api/resumes/{{resumeId}}/languages/1" }
+            }
+          ]
+        },
+        {
+          "name": "Resume Parse Jobs",
+          "item": [
+            {
+              "name": "Create Parse Job",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/resumes/parse-jobs",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"fileUrl\": \"https://cloudinary.com/resume.pdf\",\n  \"fileName\": \"john_doe_resume.pdf\",\n  \"fileType\": \"PDF\"\n}" }
+              }
+            },
+            {
+              "name": "Get All My Parse Jobs",
+              "request": { "method": "GET", "url": "{{base_url}}/api/resumes/parse-jobs" }
+            },
+            {
+              "name": "Get Parse Job By ID",
+              "request": { "method": "GET", "url": "{{base_url}}/api/resumes/parse-jobs/1" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7. Preferences (Preference Service)",
+      "item": [
+        {
+          "name": "Job Preferences",
+          "item": [
+            {
+              "name": "Get My Preferences",
+              "request": { "method": "GET", "url": "{{base_url}}/api/preferences" }
+            },
+            {
+              "name": "Update Preferences",
+              "request": {
+                "method": "PUT",
+                "url": "{{base_url}}/api/preferences",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"isOpenToWork\": true,\n  \"noticePeriodDays\": 30,\n  \"willingToRelocate\": false,\n  \"desiredJobTitles\": [\"Senior Software Engineer\", \"Tech Lead\"],\n  \"desiredJobTypes\": [\"FULL_TIME\"],\n  \"desiredWorkModes\": [\"REMOTE\", \"HYBRID\"],\n  \"desiredExperienceLevels\": [\"SENIOR\", \"LEAD\"],\n  \"desiredIndustries\": [\"TECHNOLOGY\"],\n  \"preferredCompanySizes\": [\"MEDIUM\", \"LARGE\"],\n  \"preferredLocations\": [\"San Francisco\", \"New York\"],\n  \"minExpectedSalary\": 150000,\n  \"maxExpectedSalary\": 250000,\n  \"expectedSalaryCurrency\": \"USD\",\n  \"expectedSalaryPeriod\": \"YEARLY\"\n}"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Job Alerts",
+          "item": [
+            {
+              "name": "Create Job Alert",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/preferences/job-alerts",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"alertName\": \"Remote React Jobs\",\n  \"frequency\": \"DAILY\",\n  \"keywords\": \"React developer\",\n  \"locations\": [\"Remote\"],\n  \"jobTypes\": [\"FULL_TIME\"],\n  \"workModes\": [\"REMOTE\"],\n  \"experienceLevels\": [\"SENIOR\"],\n  \"minSalary\": 120000,\n  \"salaryCurrency\": \"USD\",\n  \"salaryPeriod\": \"YEARLY\"\n}" }
+              }
+            },
+            {
+              "name": "Get All My Job Alerts",
+              "request": { "method": "GET", "url": "{{base_url}}/api/preferences/job-alerts" }
+            },
+            {
+              "name": "Get Job Alert By ID",
+              "request": { "method": "GET", "url": "{{base_url}}/api/preferences/job-alerts/1" }
+            },
+            {
+              "name": "Update Job Alert",
+              "request": {
+                "method": "PUT",
+                "url": "{{base_url}}/api/preferences/job-alerts/1",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"alertName\": \"Updated Alert\",\n  \"frequency\": \"WEEKLY\",\n  \"isActive\": true\n}" }
+              }
+            },
+            {
+              "name": "Toggle Job Alert Active",
+              "request": { "method": "PATCH", "url": "{{base_url}}/api/preferences/job-alerts/1/toggle" }
+            },
+            {
+              "name": "Delete Job Alert",
+              "request": { "method": "DELETE", "url": "{{base_url}}/api/preferences/job-alerts/1" }
+            }
+          ]
+        },
+        {
+          "name": "Saved Jobs",
+          "item": [
+            {
+              "name": "Save Job",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/preferences/saved-jobs",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"jobId\": 1,\n  \"companyId\": 1,\n  \"notes\": \"Looks like a great fit\"\n}" }
+              }
+            },
+            {
+              "name": "Get All Saved Jobs",
+              "request": { "method": "GET", "url": "{{base_url}}/api/preferences/saved-jobs" }
+            },
+            {
+              "name": "Check If Job Is Saved",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/preferences/saved-jobs/check?jobId=1",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "preferences", "saved-jobs", "check"],
+                  "query": [{ "key": "jobId", "value": "1" }]
+                }
+              }
+            },
+            {
+              "name": "Delete Saved Job",
+              "request": { "method": "DELETE", "url": "{{base_url}}/api/preferences/saved-jobs/1" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "8. AI Features (AI Service)",
+      "item": [
+        {
+          "name": "Application AI",
+          "item": [
+            {
+              "name": "Generate Cover Letter",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/ai/application/cover-letter",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"jobTitle\": \"Senior React Developer\",\n  \"jobDescription\": \"We are looking for a senior React developer...\",\n  \"candidateName\": \"John Doe\",\n  \"candidateSummary\": \"5 years of React experience, worked at Google\",\n  \"candidateSkills\": [\"React\", \"TypeScript\", \"Node.js\"],\n  \"candidateExperience\": [\"Google - Senior SWE - 3 years\", \"Startup - SWE - 2 years\"],\n  \"targetCompanyName\": \"Tech Corp\"\n}"
+                }
+              }
+            },
+            {
+              "name": "Get AI Screening Score",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/ai/application/screening-score",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"jobTitle\": \"Senior React Developer\",\n  \"experienceLevel\": \"SENIOR\",\n  \"requiredSkills\": [\"React\", \"TypeScript\", \"Redux\"],\n  \"responsibilities\": \"Build scalable React applications\",\n  \"candidateSummary\": \"Experienced React developer\",\n  \"candidateSkills\": [\"React\", \"TypeScript\", \"Vue.js\"],\n  \"candidateExperience\": [\"5 years at Google\"],\n  \"candidateEducation\": [\"BS Computer Science - MIT\"]\n}"
+                }
+              }
+            },
+            {
+              "name": "Get Skills Gap Analysis",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/ai/application/skills-gap",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"jobTitle\": \"Senior React Developer\",\n  \"candidateSkills\": [\"React\", \"JavaScript\", \"CSS\"],\n  \"requiredSkills\": [\"React\", \"TypeScript\", \"Redux\", \"GraphQL\"]\n}" }
+              }
+            },
+            {
+              "name": "Generate Interview Questions",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/ai/application/interview-questions",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"jobTitle\": \"Senior React Developer\",\n  \"experienceLevel\": \"SENIOR\",\n  \"interviewType\": \"TECHNICAL\",\n  \"jobDescription\": \"We need someone to lead our frontend team...\"\n}" }
+              }
+            },
+            {
+              "name": "Summarize Application Notes",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/ai/application/summarize-notes",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "[\"Strong technical skills\", \"Great communication\", \"Needs improvement in system design\"]" }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Resume AI",
+          "item": [
+            {
+              "name": "Generate Resume Summary",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/ai/resume/summary",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"targetJobTitle\": \"Senior Software Engineer\",\n  \"workExperiences\": [\n    { \"jobTitle\": \"SWE\", \"company\": \"Google\", \"description\": \"Built core search features\" }\n  ],\n  \"skills\": [\"Java\", \"React\", \"Kafka\"],\n  \"educations\": [\n    { \"degree\": \"B.S.\", \"fieldOfStudy\": \"Computer Science\", \"institutionName\": \"MIT\" }\n  ],\n  \"yearsOfExperience\": 5\n}"
+                }
+              }
+            },
+            {
+              "name": "Generate Experience Bullets",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/ai/resume/experience-bullets",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"jobTitle\": \"Software Engineer\",\n  \"company\": \"Google\",\n  \"rawDescription\": \"I worked on the search team and improved ranking\",\n  \"achievementsHint\": \"Improved latency by 30%\"\n}" }
+              }
+            },
+            {
+              "name": "Parse Resume Text",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/ai/resume/parse",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"resumeText\": \"John Doe\\nSoftware Engineer\\n5 years experience at Google...\"\n}" }
+              }
+            },
+            {
+              "name": "Get Resume Improvements",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/ai/resume/improvements",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"resumeContent\": \"John Doe - Software Engineer - worked at Google for 5 years...\",\n  \"targetJobTitle\": \"Senior Software Engineer\"\n}" }
+              }
+            },
+            {
+              "name": "Get Career Feedback",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/ai/resume/career-feedback",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"resumeContent\": \"John Doe - Software Engineer...\",\n  \"targetJobTitle\": \"Engineering Manager\"\n}" }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Job AI",
+          "item": [
+            {
+              "name": "Generate Job Description",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/ai/job/describe",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"title\": \"Senior React Developer\",\n  \"skills\": [\"React\", \"TypeScript\", \"Redux\"],\n  \"experienceLevel\": \"SENIOR\",\n  \"jobType\": \"FULL_TIME\",\n  \"workMode\": \"REMOTE\",\n  \"category\": \"Software Engineering\",\n  \"additionalContext\": \"Fast-paced startup, team of 10 engineers\"\n}" }
+              }
+            },
+            {
+              "name": "Get Job Requirements",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/ai/job/requirements?title=Senior React Developer&category=Software Engineering",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "ai", "job", "requirements"],
+                  "query": [
+                    { "key": "title",    "value": "Senior React Developer" },
+                    { "key": "category", "value": "Software Engineering", "disabled": true }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Get Salary Suggestion",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/ai/job/salary-suggestion",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"title\": \"Senior React Developer\",\n  \"skills\": [\"React\", \"TypeScript\"],\n  \"experienceLevel\": \"SENIOR\",\n  \"jobType\": \"FULL_TIME\",\n  \"location\": \"San Francisco, CA\"\n}" }
+              }
+            },
+            {
+              "name": "Get Skills Recommendation",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/ai/job/skills-recommendation?title=Senior React Developer",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "ai", "job", "skills-recommendation"],
+                  "query": [{ "key": "title", "value": "Senior React Developer" }]
+                }
+              }
+            },
+            {
+              "name": "Get Responsibilities",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/ai/job/responsibilities?title=Senior React Developer",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "ai", "job", "responsibilities"],
+                  "query": [{ "key": "title", "value": "Senior React Developer" }]
+                }
+              }
+            },
+            {
+              "name": "Get Benefits",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/ai/job/benefits?title=Senior React Developer&jobType=FULL_TIME",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "ai", "job", "benefits"],
+                  "query": [
+                    { "key": "title",   "value": "Senior React Developer" },
+                    { "key": "jobType", "value": "FULL_TIME", "disabled": true }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Get Tags Recommendation",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/ai/job/tags-recommendation?title=Senior React Developer",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "ai", "job", "tags-recommendation"],
+                  "query": [{ "key": "title", "value": "Senior React Developer" }]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Company AI",
+          "item": [
+            {
+              "name": "Generate Company Description",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/ai/company/describe",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"name\": \"Tech Corp Inc.\",\n  \"industry\": \"TECHNOLOGY\",\n  \"companyType\": \"PRIVATE\",\n  \"size\": \"MEDIUM\",\n  \"tagline\": \"Building the future\",\n  \"additionalContext\": \"B2B SaaS company focused on HR tech\"\n}" }
+              }
+            },
+            {
+              "name": "Generate Company Taglines",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/ai/company/taglines",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"name\": \"Tech Corp Inc.\",\n  \"industry\": \"TECHNOLOGY\",\n  \"description\": \"We build AI-powered tools for developers\"\n}" }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search AI",
+          "item": [
+            {
+              "name": "Enhance Search Query",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/ai/search/enhance",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"query\": \"frontend dev job remote\"\n}" }
+              }
+            },
+            {
+              "name": "Get Job Match Score",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/ai/search/job-match",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"preferredWorkModes\": [\"REMOTE\"],\n  \"preferredJobTypes\": [\"FULL_TIME\"],\n  \"minSalary\": 120000,\n  \"preferredIndustries\": [\"TECHNOLOGY\"],\n  \"candidateExperienceLevel\": \"SENIOR\",\n  \"candidateSkills\": [\"React\", \"TypeScript\", \"Node.js\"],\n  \"jobTitle\": \"Senior React Developer\",\n  \"workMode\": \"REMOTE\",\n  \"jobType\": \"FULL_TIME\",\n  \"salaryMin\": 140000,\n  \"salaryMax\": 200000,\n  \"currency\": \"USD\",\n  \"jobExperienceLevel\": \"SENIOR\",\n  \"jobSkills\": [\"React\", \"TypeScript\", \"Redux\"]\n}"
+                }
+              }
+            },
+            {
+              "name": "Get Alert Suggestions",
+              "request": {
+                "method": "POST",
+                "url": "{{base_url}}/api/ai/search/alert-suggestion",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"skills\": [\"React\", \"TypeScript\", \"Node.js\"],\n  \"experienceLevel\": \"SENIOR\",\n  \"previousJobTitles\": [\"Software Engineer\", \"Frontend Developer\"],\n  \"educations\": [\"B.S. Computer Science - MIT\"]\n}" }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "9. Health Checks",
+      "item": [
+        {
+          "name": "Gateway Fallback",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "{{base_url}}/fallback"
+          }
+        },
+        {
+          "name": "Eureka Dashboard",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "http://localhost:8761"
+          }
+        },
+        {
+          "name": "Notification Service Ping",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "{{base_url}}/api/notifications/ping"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -3,3 +3,5 @@ spring:
     name: job-portal-notification-service
   config:
     import: configserver:http://localhost:8888
+  kafka:
+    bootstrap-servers: localhost:9092
