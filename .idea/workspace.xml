@@ -6,15 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="56e34c55-38aa-45b9-b79c-29689d2da54d" name="Changes" comment="updated key">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/services/job-portal-application-service/src/main/java/com/mohit/job/JobPortalApplicationServiceApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/services/job-portal-application-service/src/main/java/com/mohit/job/JobPortalApplicationServiceApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/services/job-portal-application-service/src/main/java/com/mohit/job/config/KafkaProducerConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/services/job-portal-application-service/src/main/java/com/mohit/job/config/KafkaProducerConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/services/job-portal-application-service/src/main/java/com/mohit/job/event/ApplicationEventPublisher.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/services/job-portal-application-service/src/main/java/com/mohit/job/event/ApplicationEventPublisher.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/services/job-portal-notification-service/src/main/java/com/mohit/job/JobPortalNotificationServiceApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/services/job-portal-notification-service/src/main/java/com/mohit/job/JobPortalNotificationServiceApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/services/job-portal-notification-service/src/main/java/com/mohit/job/config/KafkaConsumerConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/services/job-portal-notification-service/src/main/java/com/mohit/job/config/KafkaConsumerConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/services/job-portal-notification-service/src/main/java/com/mohit/job/listener/ApplicationNotificationListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/services/job-portal-notification-service/src/main/java/com/mohit/job/listener/ApplicationNotificationListener.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/services/job-portal-notification-service/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/services/job-portal-notification-service/src/main/resources/application.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/job-portal-ai-frontend/src/App.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/job-portal-ai-frontend/src/App.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/job-portal-ai-frontend/src/pages/auth/Register.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/job-portal-ai-frontend/src/pages/auth/Register.jsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -55,6 +46,7 @@
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
     &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
@@ -74,8 +66,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.33813.55" />
-        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-IU-253.33813.55" />
+        <option value="bundled-jdk-30f59d01ecdd-34e2839f716b-intellij.indexing.shared.core-IU-262.9437.185" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.9437.185" />
       </set>
     </attachedChunks>
   </component>
